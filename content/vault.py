@@ -1,19 +1,19 @@
-"""RuruSafe: overview, help guide, FAQ and privacy policy.
+"""Nisaba Vault (formerly Nisaba Vault): overview, help guide, FAQ and privacy policy.
 
 The help guide and privacy policy follow the text inside the app (repo paulburrett-maker/videodownloader,
-Help.kt and PrivacyPolicy.kt, RuruSafe edition). Update both together.
+Help.kt and PrivacyPolicy.kt, play edition). Update both together.
 """
 from content.html import p, ul, ol
 
-NAME = "RuruSafe"
-SLUG = "rurusafe"
-ICON = "🦉"
+NAME = "Nisaba Vault"
+SLUG = "vault"
+ICON = "🔐"
 STATUS = "Coming soon to Google Play"
 PRICE = "To be announced"
 SUMMARY = "A private, encrypted vault for your videos, pictures, music and notes, with a private browser and a panic wipe."
 HEADLINE = "A private vault for your videos, pictures and music"
-LEAD = ("The ruru (morepork) keeps watch through the night. RuruSafe keeps your private photos, videos, music and notes "
-        "encrypted on your phone, out of the Gallery, and locked behind your fingerprint.")
+LEAD = ("Nisaba Vault keeps your private photos, videos, music and notes encrypted on your phone, "
+        "out of the Gallery, and locked behind your fingerprint.")
 
 OVERVIEW = """
 <p><span class="badge">""" + STATUS + """</span></p>
@@ -30,15 +30,15 @@ OVERVIEW = """
 <li><strong>Wipe everything:</strong> press and hold to destroy the vault's key instantly, even while the app is locked. Optional auto-wipe if the app goes unused.</li>
 </ul>
 <h2>Your privacy</h2>
-<p>No ads, no tracking, no accounts. RuruSafe has no server of its own, and nothing in your vault is ever sent to us. Read the <a href="/rurusafe/privacy/">privacy policy</a>.</p>
+<p>No ads, no tracking, no accounts. Nisaba Vault has no server of its own, and nothing in your vault is ever sent to us. Read the <a href="/vault/privacy/">privacy policy</a>.</p>
 <h2>Learn more</h2>
-<div class="btns"><a class="btn" href="/rurusafe/help/">Read the help guide</a><a class="btn ghost" href="/rurusafe/faq/">Questions and answers</a></div>
+<div class="btns"><a class="btn" href="/vault/help/">Read the help guide</a><a class="btn ghost" href="/vault/faq/">Questions and answers</a></div>
 """
 
 HELP = [
     ("start", "Getting started", [
         ("getting-started", "Getting started",
-         p("RuruSafe keeps your videos, pictures and music in an encrypted vault on this phone.")
+         p("Nisaba Vault keeps your videos, pictures and music in an encrypted vault on this phone.")
          + ul("⋮ → <strong>Import videos, pictures or music</strong> to move files in.",
               "Or pick a watched folder in Settings and new files are offered to you each time you open the app.")
          + p("The app has two tabs: <strong>Library</strong> (everything in the vault) and <strong>Browse</strong> (private browser).")),
@@ -128,27 +128,27 @@ HELP = [
     ("help", "Updates and problems", [
         ("updates", "Updates and reporting a problem",
          p("Updates come through Google Play.",
-           "⋮ → <strong>Report a problem</strong> shows a private error log (no web links) you can copy and paste into a <a href=\"/support/?app=RuruSafe#ticket\">support ticket</a>.")),
+           "⋮ → <strong>Report a problem</strong> shows a private error log (no web links) you can copy and paste into a <a href=\"/support/?app=Nisaba+Vault#ticket\">support ticket</a>.")),
         ("seek", "I can't skip through a video",
          p("Some video files have no index, so they can't be skipped through. The player tells you when this happens and offers to fix the file, which adds an index without changing the picture or sound.")),
         ("privacy-short", "Privacy in short",
-         p('No ads, no tracking, no accounts. Nothing is sent anywhere except to the sites you browse, DuckDuckGo for browser searches, and Google Play services when you cast. See the <a href="/rurusafe/privacy/">privacy policy</a> for the full details.')),
+         p('No ads, no tracking, no accounts. Nothing is sent anywhere except to the sites you browse, DuckDuckGo for browser searches, and Google Play services when you cast. See the <a href="/vault/privacy/">privacy policy</a> for the full details.')),
     ]),
 ]
 
 FAQ = [
     ("Can you see what's in my vault?", p("No. It's encrypted on your phone with a key held in the phone's secure hardware. Nothing in it is ever sent to us.")),
-    ("What happens if I uninstall RuruSafe or lose my phone?", p("Android deletes the vault's key with the app, so everything in the vault is gone for good. Make regular backups (Settings → Backup) and keep them off the phone.")),
+    ("What happens if I uninstall Nisaba Vault or lose my phone?", p("Android deletes the vault's key with the app, so everything in the vault is gone for good. Make regular backups (Settings → Backup) and keep them off the phone.")),
     ("I forgot my backup password. Can you help?", p("Sorry, no. The password is never stored anywhere, so nobody can open the backup without it, including us.")),
     ("Will my photos still show in Gallery?", p("Not once they're in the vault. Files in the vault are encrypted under random names, so Gallery and other apps can't see them. If you remove the originals when importing, they disappear from Gallery too.")),
-    ("Does the private browser block ads on YouTube?", p("No. RuruSafe blocks ads and trackers everywhere except YouTube.")),
+    ("Does the private browser block ads on YouTube?", p("No. Nisaba Vault blocks ads and trackers everywhere except YouTube.")),
     ("Does it work without the internet?", p("Yes. The vault, players and notes all work offline. Only the browser and casting use the network.")),
     ("Is there an iPhone version?", p("Not yet.")),
 ]
 
 PRIVACY_DATE = "12 December 2026"
 PRIVACY = [
-    ("In short", p("RuruSafe does not collect, store or share any personal information. There are no ads, no analytics, no tracking and no accounts.")),
+    ("In short", p("Nisaba Vault does not collect, store or share any personal information. There are no ads, no analytics, no tracking and no accounts.")),
     ("What stays on your phone", p("Your vault, settings, folder names, tags, bookmarks and preview pictures are kept only on this phone. They are never sent to us or anyone else. Everything in the vault is encrypted with a key held in your phone's secure hardware.")),
     ("Who the app connects to",
      ul("Websites you visit in the private browser, like any browser. Searches typed there go to DuckDuckGo. Known ad and tracking sites are blocked, except on YouTube. The browser keeps no history, and its cookies, logins and cache are wiped when you leave the app. Bookmarks are stored encrypted. A file you choose to save from a website is encrypted into the vault.",
@@ -163,7 +163,7 @@ PRIVACY = [
                             "Importing encrypts a copy into the vault. Removing the originals only affects the copy on this phone, not cloud backups.",
                             "Uninstalling permanently removes everything in the vault, because Android deletes the unlock key with the app. Save anything you want to keep first. Files saved to your phone's normal folders stay after uninstalling.")),
     ("Auto-wipe", p("If you turn on \"Auto-wipe if unused\", a check on your phone wipes everything when the app hasn't been used for the time you chose. It's off unless you turn it on.")),
-    ("Children", p("RuruSafe is not designed for children and doesn't knowingly collect anything from anyone.")),
-    ("Changes", p("If this policy changes, the new version will be in the app and at nisabasystems.com/rurusafe/privacy with a new date.")),
-    ("Questions", p('Contact Nisaba Systems at <a href="mailto:support@nisabasystems.com">support@nisabasystems.com</a>, or <a href="/support/?app=RuruSafe#ticket">raise a support ticket</a>.')),
+    ("Children", p("Nisaba Vault is not designed for children and doesn't knowingly collect anything from anyone.")),
+    ("Changes", p("If this policy changes, the new version will be in the app and at nisabasystems.com/vault/privacy with a new date.")),
+    ("Questions", p('Contact Nisaba Systems at <a href="mailto:support@nisabasystems.com">support@nisabasystems.com</a>, or <a href="/support/?app=Nisaba+Vault#ticket">raise a support ticket</a>.')),
 ]

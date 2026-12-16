@@ -40,7 +40,7 @@ def home(ctx):
 <h2>Need a hand?</h2>
 <p>Each app has a full <strong>help guide</strong> and answers to common questions. If that doesn't sort it, <a href="/support/#ticket">raise a support ticket</a> and a real person will reply by email.</p>
 </div>"""
-    return "/", ctx["COMPANY"], "Private, ad-free Android apps: Nisaba Backup and RuruSafe.", body, None
+    return "/", ctx["COMPANY"], "Private, ad-free Android apps: Nisaba Backup and Nisaba Vault.", body, None
 
 
 def apps(ctx):
@@ -123,7 +123,7 @@ def support(ctx):
 </div>
 <div><label for="t-subject">Subject</label><input id="t-subject" name="subject" maxlength="120" required></div>
 <div><label for="t-details">What happened? <span class="hint">What you did, what you expected, and what happened instead</span></label><textarea id="t-details" name="details" required></textarea></div>
-<div><label for="t-log">Problem report <span class="hint">(optional: in RuruSafe, ⋮ → Report a problem → copy, then paste here)</span></label><textarea id="t-log" name="log" style="min-height:90px"></textarea></div>
+<div><label for="t-log">Problem report <span class="hint">(optional: in Nisaba Vault, ⋮ → Report a problem → copy, then paste here)</span></label><textarea id="t-log" name="log" style="min-height:90px"></textarea></div>
 <label class="check"><input type="checkbox" name="consent" required> I'm happy for {ctx['COMPANY']} to use these details to answer this ticket.</label>
 <div><button class="btn" type="submit">Create ticket</button></div>
 </form>

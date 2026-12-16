@@ -12,7 +12,7 @@ import shutil
 from datetime import date
 
 import pages
-from content import backup, rurusafe
+from content import backup, vault
 
 # ---- Settings -------------------------------------------------------------
 SITE = "https://nisabasystems.com"
@@ -22,11 +22,11 @@ CONTACT_EMAIL = "hello@nisabasystems.com"
 # Leave empty to send tickets as a ready-made email. To receive them through a form
 # service instead (for example Formspree), paste its form address here.
 FORM_ENDPOINT = ""
-APPS = [backup, rurusafe]
+APPS = [backup, vault]
 # ---------------------------------------------------------------------------
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_DIRS = ["about", "apps", "support", "contact", "privacy", "terms"] + [a.SLUG for a in APPS]
+OUTPUT_DIRS = ["about", "apps", "support", "contact", "privacy", "terms", "rurusafe"] + [a.SLUG for a in APPS]
 
 LOGO = (
     '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--accent)"/>'
@@ -87,6 +87,21 @@ def layout(path, title, description, body, section=None):
 </body>
 </html>
 """
+
+
+REDIRECTS = {
+    "/rurusafe/": "/vault/",
+    "/rurusafe/help/": "/vault/help/",
+    "/rurusafe/faq/": "/vault/faq/",
+    "/rurusafe/privacy/": "/vault/privacy/",
+}
+
+
+def redirect_page(new):
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>'
+            f'<link rel="canonical" href="{SITE}{new}"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={new}"></head>'
+            f'<body><p>This page has moved to <a href="{new}">{SITE}{new}</a>.</p></body></html>')
 
 
 def write(path, content):
@@ -161,6 +176,9 @@ def main():
     for app in APPS:
         for path, content in app_pages(app):
             built.append(write(path, content))
+    # Old addresses: RuruSafe became Nisaba Vault. Keep these so links in older builds still work.
+    for old, new in REDIRECTS.items():
+        write(old, redirect_page(new))
     # 404, robots, sitemap
     p404 = pages.not_found()
     write("/404.html", layout("/404.html", "Page not found", "Page not found.", p404))
